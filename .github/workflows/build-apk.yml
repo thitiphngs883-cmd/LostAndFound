@@ -1,12 +1,9 @@
 name: Build Android APK from PWA
 
 on:
-  workflow_dispatch:
+  workflow_dispatch: # กดรันเองได้จากแท็บ Actions บน GitHub
   push:
     branches: [ main ]
-
-permissions:
-  contents: read
 
 jobs:
   build-apk:
@@ -19,10 +16,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: '20'
 
       - name: Setup Java (JDK 17)
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -35,7 +32,10 @@ jobs:
           mkdir -p android-app
           cd android-app
 
-          bubblewrap init --manifest="https://YOUR_USERNAME.github.io/YOUR_REPO/manifest.json" --directory=. < /dev/null || yes "" | bubblewrap init --manifest="https://YOUR_USERNAME.github.io/YOUR_REPO/manifest.json" --directory=.
+          # ตั้งค่าเริ่มต้นให้ Bubblewrap โดยอัตโนมัติ (ใช้ลิงก์ GitHub Pages จริงของคุณ)
+          yes | bubblewrap init --manifest="https://thitiphngs883-cmd.github.io/LostAndFound/manifest.json" --directory=.
+
+          # สร้างไฟล์ APK
           bubblewrap build
 
       - name: Upload APK Artifact
