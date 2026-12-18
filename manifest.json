@@ -1,15 +1,26 @@
 {
   "name": "Lost & Found Hub - แจ้งของหายและของที่พบ",
   "short_name": "Lost & Found",
+  "description": "ระบบแจ้งของหายและของที่พบ ใช้งานง่าย รองรับการติดตั้งเป็นแอปบนมือถือ",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f8fafc",
   "theme_color": "#2563eb",
+  "lang": "th",
   "icons": [
     {
-      "src": "icon.png",
+      "src": "./icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
