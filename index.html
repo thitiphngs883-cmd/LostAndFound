@@ -6,9 +6,9 @@
   <title>Lost & Found Hub - แจ้งของหายและของที่พบ</title>
 
   <!-- ตั้งค่า PWA สำหรับติดตั้งเป็นแอปบนมือถือ -->
-  <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#2563eb" />
-  <link rel="apple-touch-icon" href="icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
 
   <!-- Tailwind CSS & Google Fonts (Prompt) -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -214,7 +214,6 @@
     const STORAGE_KEY = 'lost_found_items_v1';
     let currentImageData = '';
 
-    // ข้อมูลตัวอย่างเริ่มต้น (แสดงเมื่อเปิดเว็บครั้งแรก)
     const defaultItems = [
       {
         id: 1,
@@ -332,12 +331,10 @@
       const filterType = document.getElementById('filterType').value;
       const filterCategory = document.getElementById('filterCategory').value;
 
-      // อัปเดตตัวเลขสถิติ
       document.getElementById('statTotal').textContent = items.length;
       document.getElementById('statLost').textContent = items.filter(i => i.type === 'lost' && !i.returned).length;
       document.getElementById('statFound').textContent = items.filter(i => i.type === 'found' && !i.returned).length;
 
-      // กรองข้อมูล
       const filtered = items.filter(item => {
         const matchSearch =
           item.title.toLowerCase().includes(search) ||
@@ -423,12 +420,10 @@
       }).join('');
     }
 
-    // โหลดข้อมูลครั้งแรก
     renderItems();
 
-    // ลงทะเบียน Service Worker (PWA)
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   </script>
 </body>
