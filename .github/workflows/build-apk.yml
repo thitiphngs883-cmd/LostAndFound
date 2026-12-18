@@ -1,7 +1,7 @@
 name: Build Android APK from PWA
 
 on:
-  workflow_dispatch: # กดรันเองได้จากแท็บ Actions บน GitHub
+  workflow_dispatch:
   push:
     branches: [ main ]
 
@@ -32,10 +32,7 @@ jobs:
           mkdir -p android-app
           cd android-app
 
-          # ตั้งค่าเริ่มต้นให้ Bubblewrap โดยอัตโนมัติ (ใช้ลิงก์ GitHub Pages จริงของคุณ)
           yes | bubblewrap init --manifest="https://thitiphngs883-cmd.github.io/LostAndFound/manifest.json" --directory=.
-
-          # สร้างไฟล์ APK
           bubblewrap build
 
       - name: Upload APK Artifact
