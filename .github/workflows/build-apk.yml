@@ -1,0 +1,45 @@
+name: Build Android APK from PWA
+
+on:
+  workflow_dispatch: # กดรันเองได้จากแท็บ Actions บน GitHub
+  push:
+    branches: [ main ]
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java (JDK 17)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Bubblewrap CLI
+        run: npm install -g @bubblewrap/cli
+
+      - name: Initialize & Build Android Project
+        run: |
+          mkdir -p android-app
+          cd android-app
+
+          # ตั้งค่าเริ่มต้นให้ Bubblewrap โดยอัตโนมัติ (Accept SDK/prompts)
+          yes | bubblewrap init --manifest="https://YOUR_USERNAME.github.io/YOUR_REPO/manifest.json" --directory=.
+
+          # สร้างไฟล์ APK
+          bubblewrap build
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: lost-and-found-apk
+          path: android-app/app-release-signed.apk
